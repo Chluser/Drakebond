@@ -1,0 +1,94 @@
+package ru.drakebond;
+
+import static ru.drakebond.L10n.tr;
+
+import com.github.kay9.dragonmounts.dragon.TameableDragon;
+import net.minecraft.client.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.glfw.GLFW;
+import java.util.*;
+
+@Mod.EventBusSubscriber(modid=Drakebond.ID,value=Dist.CLIENT)
+public final class Client {
+    static final KeyMapping KEY=new KeyMapping("key.drakebond.open",GLFW.GLFW_KEY_G,"category.drakebond");
+    static UUID pending;
+    private static int wait;
+    private static boolean hinted;
+    private Client(){}
+    @Mod.EventBusSubscriber(modid=Drakebond.ID,value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Keys {
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent e){e.register(KEY);}
+    }
+    @SubscribeEvent public static void reset(ClientPlayerNetworkEvent.LoggingOut e){
+        hinted=false;pending=null;wait=0;
+    }
+    static String name(TameableDragon d){
+        if(d.hasCustomName() || d.getBreed()==null)return d.getName().getString();
+        var key=d.getBreed().id(d.level().registryAccess());
+        if(key==null || !key.getNamespace().equals("dragonmounts"))return d.getName().getString();
+        return switch(key.getPath()){
+            case "ghost" -> tr("drakebond.breed.ghost");case "aether" -> tr("drakebond.breed.aether");
+            case "forest" -> tr("drakebond.breed.forest");case "ice" -> tr("drakebond.breed.ice");
+            case "water" -> tr("drakebond.breed.water");case "nether" -> tr("drakebond.breed.nether");
+            case "fire" -> tr("drakebond.breed.fire");case "end" -> tr("drakebond.breed.end");
+            default -> d.getName().getString();
+        };
+    }
+    static void message(String text){
+        var p=Minecraft.getInstance().player;
+        if(p!=null)p.displayClientMessage(Component.literal(text).withStyle(ChatFormatting.GOLD),true);
+    }
+    static boolean available(Minecraft mc){
+        return mc.hasSingleplayerServer() || mc.getConnection()!=null && Net.CH.isRemotePresent(mc.getConnection().getConnection());
+    }
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
+        if(e.phase!=TickEvent.Phase.END)return;
+        var mc=Minecraft.getInstance();
+        var p=mc.player;
+        if(p==null||mc.level==null)return;
+        if(wait>0 && --wait==0 && pending!=null){ pending=null;message(tr("drakebond.error.timeout")); }
+        if(mc.screen!=null)return;
+        if(!hinted && p.tickCount>30 && p.tickCount%10==0 && (p.getVehicle() instanceof TameableDragon
+                || mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof TameableDragon d && d.isTamedFor(p))
+                && available(mc)){
+            message(tr("drakebond.hint.open", KEY.getTranslatedKeyMessage().getString()));
+            hinted=true;
+        }
+        while(KEY.consumeClick()){
+            if(pending!=null||p.isSpectator())continue;
+            if(!available(mc)){message(tr("drakebond.error.unavailable"));continue;}
+            TameableDragon target;
+            if(p.getVehicle() instanceof TameableDragon d)target=d;
+            else if(mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof TameableDragon d)target=d;
+            else target=mc.level.getEntitiesOfClass(TameableDragon.class,p.getBoundingBox().inflate(10),
+                    x->x.isAlive() && x.isTamedFor(p) && x.distanceToSqr(p)<=100)
+                    .stream().min(Comparator.comparingDouble(x->x.distanceToSqr(p))).orElse(null);
+            if(target==null){message(tr("drakebond.error.nearby"));continue;}
+            if(!target.isTamedFor(p)){message(tr("drakebond.error.owner"));continue;}
+            pending=target.getUUID();wait=100;
+            Net.CH.sendToServer(new Net.Request(pending,Net.OPEN,0,null));
+        }
+    }
+    static void receive(Net.View view){
+        var mc=Minecraft.getInstance();
+        if(mc.player==null||mc.level==null)return;
+        if(view.action()==Net.OPEN){
+            if(!view.id().equals(pending))return;
+            pending=null;
+            if(mc.screen!=null)return;
+            if(view.result()!=Net.OK){message(tr("drakebond.error.away"));return;}
+            for(var entity:mc.level.entitiesForRendering())if(entity instanceof TameableDragon d && view.id().equals(d.getUUID())){
+                mc.setScreen(new BondScreen(name(d),view));return;
+            }
+            message(tr("drakebond.error.closer"));
+        } else if(mc.screen instanceof BondScreen screen && view.id().equals(screen.v.id()))screen.update(view);
+    }
+}
