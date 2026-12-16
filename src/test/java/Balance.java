@@ -34,6 +34,18 @@ class Balance{
         expect(Rules.previousFlightProgress(350)==100);
         expect(Rules.previousFlightProgress(200)==0);
         expect(Rules.flightReward(199.99)==0 && Rules.flightReward(200)==3);
+        int[] old={1,3,2,2,2,2};
+        int[] upgraded=Rules.abilityRanks(old);
+        expect(Arrays.equals(upgraded,new int[]{1,3,2,2,2,2,0}));
+        upgraded[6]=3;
+        expect(Arrays.equals(Rules.abilityRanks(upgraded),upgraded));
+        expect(Arrays.equals(Rules.abilityRanks(new int[]{-1,4,0,1,2,3,5}),new int[]{0,0,0,1,2,3,0}));
+        expect(Rules.cargoSize(0)==0 && Rules.cargoSize(4)==0);
+        for(int rank=1;rank<=3;rank++){
+            expect(Rules.cargoRows(rank)==3*rank);
+            expect(Rules.cargoColumns(rank)==(rank==3?12:9));
+            expect(Rules.cargoSize(rank)==new int[]{0,27,54,108}[rank]);
+        }
         System.out.println("PASS "+checks);
     }
 }

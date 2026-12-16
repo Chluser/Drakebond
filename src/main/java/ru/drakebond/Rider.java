@@ -22,6 +22,7 @@ import static ru.drakebond.Art.*;
 @Mod.EventBusSubscriber(modid=Drakebond.ID,value=Dist.CLIENT)
 public final class Rider {
     static final ResourceLocation ICONS=ResourceLocation.fromNamespaceAndPath(Drakebond.ID,"textures/gui/arts.png");
+    private static final ResourceLocation CARGO_ICON=ResourceLocation.fromNamespaceAndPath(Drakebond.ID,"textures/gui/cargo.png");
     private static Sigils.Bar current;
     private static int elapsed;
     private static LivingEntity marked;
@@ -76,7 +77,8 @@ public final class Rider {
     static void icon(GuiGraphics g,int i,int x,int y,int size){
         if(i<0||i>=N)return;
         RenderSystem.enableBlend();
-        g.blit(ICONS,x,y,size,size,i*24f,0f,24,24,144,24);
+        if(i==CARGO)g.blit(CARGO_ICON,x,y,size,size,0f,0f,24,24,24,24);
+        else g.blit(ICONS,x,y,size,size,i*24f,0f,24,24,144,24);
         RenderSystem.disableBlend();
     }
     @SubscribeEvent public static void hud(RenderGuiEvent.Post event){

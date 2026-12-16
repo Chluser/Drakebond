@@ -25,6 +25,9 @@ public final class Client {
     private Client(){}
     @Mod.EventBusSubscriber(modid=Drakebond.ID,value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
     public static final class Keys {
+        @SubscribeEvent public static void screens(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e){
+            e.enqueueWork(()->net.minecraft.client.gui.screens.MenuScreens.register(CargoMenu.TYPE.get(),CargoScreen::new));
+        }
         @SubscribeEvent public static void register(RegisterKeyMappingsEvent e){e.register(KEY);}
     }
     @SubscribeEvent public static void reset(ClientPlayerNetworkEvent.LoggingOut e){
@@ -73,9 +76,12 @@ public final class Client {
                     .stream().min(Comparator.comparingDouble(x->x.distanceToSqr(p))).orElse(null);
             if(target==null){message(tr("drakebond.error.nearby"));continue;}
             if(!target.isTamedFor(p)){message(tr("drakebond.error.owner"));continue;}
-            pending=target.getUUID();wait=100;
-            Net.CH.sendToServer(new Net.Request(pending,Net.OPEN,0,null));
+            open(target.getUUID());
         }
+    }
+    static void open(UUID id){
+        pending=id;wait=100;
+        Net.CH.sendToServer(new Net.Request(id,Net.OPEN,0,null));
     }
     static void receive(Net.View view){
         var mc=Minecraft.getInstance();

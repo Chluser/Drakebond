@@ -12,7 +12,7 @@
 | Forge | 47.4.20 tested |
 | [Dragon Mounts: Legacy](https://www.curseforge.com/minecraft/mc-mods/dragon-mounts-legacy/files/5335579) | 1.2.3-beta required |
 | Java | 17 |
-| Drakebond | 1.2.0 · beta |
+| Drakebond | 1.3.0 · beta |
 
 The interface follows your Minecraft language. **English and Russian** are included. Better MC is optional.
 
@@ -27,6 +27,14 @@ The interface follows your Minecraft language. **English and Russian** are inclu
 
 ![The ability screen with two assigned abilities](docs/images/01-abilities.png)
 
+## Carry your supplies
+
+Learn **Pack Carrier** in the Abilities tab. The winged chest on the right opens your dragon’s storage. Unlock 27, 54 or 108 slots while keeping both combat abilities equipped. Items travel with your dragon and drop if it dies.
+
+[Recipes and controls](docs/guide.md#pack-carrier) · [Рецепты и управление](docs/ru.md#переноска)
+
+![Pack Carrier at rank III](docs/images/pack-carrier.png)
+
 ## Bring your dragon across dimensions
 
 Right-click your dragon with the **Dragon Gate Staff** before leaving. In another dimension, right-click the air and hold the staff as the portal opens 20 blocks away. Your dragon crosses over and flies to you. A dragon already in your dimension stays where it is.
@@ -40,7 +48,7 @@ Right-click your dragon with the **Dragon Gate Staff** before leaving. In anothe
 - **50 levels.** A dragon earns XP from victories, nearby assists and horizontal flight with its owner.
 - **Six skills.** Divide 50 points among 60 possible ranks. Preview Hunter, Guardian or Traveler, then adjust the build before applying it.
 - **Three talent choices.** Pick one of two perks at levels 10, 25 and 40. Change your choices outside combat without losing XP.
-- **Six abilities.** Learn rank I for autonomous use, rank II to cast from the saddle and rank III for stronger effects. Each dragon keeps its own progress and equipment.
+- **Six combat abilities.** Learn rank I for autonomous use, rank II to cast from the saddle and rank III for stronger effects. Each dragon keeps its own progress and equipment.
 
 | Learning ritual | Mounted targeting |
 | --- | --- |

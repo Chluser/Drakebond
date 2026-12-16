@@ -52,6 +52,14 @@
         {"minecraft:golden_apple": 1, "minecraft:glowstone_dust": 6},
         {"minecraft:ghast_tear": 2, "minecraft:golden_apple": 2, "minecraft:diamond": 1}
       ]
+    },
+    "cargo": {
+      "levels": [1, 10, 25],
+      "recipes": [
+        {"minecraft:chest": 1, "minecraft:leather": 4},
+        {"minecraft:chest": 1, "minecraft:iron_ingot": 4, "minecraft:leather": 4},
+        {"minecraft:chest": 2, "minecraft:gold_ingot": 4, "minecraft:diamond": 1}
+      ]
     }
   }
 }

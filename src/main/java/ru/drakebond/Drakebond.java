@@ -33,6 +33,7 @@ public final class Drakebond {
     }
     public Drakebond(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext context) {
         GateStaff.register(context.getModEventBus());
+        CargoMenu.register(context.getModEventBus());
         Net.init();
         MinecraftForge.EVENT_BUS.register(new Gates());
         MinecraftForge.EVENT_BUS.register(this);

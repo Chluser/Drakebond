@@ -2,6 +2,16 @@ package ru.drakebond;
 
 /** Pure levelling rules; the client only previews these values. */
 public final class Rules {
+    /** 1.2 saves contain six combat ranks. The passive rank is appended, never inserted. */
+    public static int[] abilityRanks(int[] saved){
+        int[] ranks=java.util.Arrays.copyOf(saved,7);
+        for(int i=0;i<ranks.length;i++)if(ranks[i]<0||ranks[i]>3)ranks[i]=0;
+        return ranks;
+    }
+    public static int cargoRows(int rank){return rank>=1 && rank<=3 ? rank*3:0;}
+    public static int cargoColumns(int rank){return rank==3?12:9;}
+    public static int cargoSize(int rank){return cargoRows(rank)*cargoColumns(rank);}
+
     public static final int CAP = 50, RANKS = 10, SLOTS = 9;
     public static final int[] GATES = {10, 25, 40};
     public static final int MAX_XP = threshold(CAP);

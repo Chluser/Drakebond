@@ -5,16 +5,16 @@ issueTrackerURL="https://github.com/Chluser/Drakebond/issues"
 
 [[mods]]
 modId="drakebond"
-version="1.2.0"
+version="1.3.0"
 displayName="Drakebond"
 displayTest="MATCH_VERSION"
 authors="Clauzer"
 logoFile="drakebond.png"
 credits="Dragon Mounts: Legacy by Kay9Unit and contributors"
 description="""
-Train a tamed dragon through flight and combat. Press G to choose skills, talents and two active abilities. Call your companion across dimensions with the Dragon Gate Staff. English and Russian menus follow your game language.
+Train a tamed dragon through flight and combat. Press G to choose skills, talents and two active abilities. Call your companion across dimensions with the Dragon Gate Staff. Add up to 108 storage slots with Pack Carrier. English and Russian menus follow your game language.
 
-Узы дракона. Нажмите G рядом со своим драконом или верхом. Прокачивайте дракона и призывайте его между измерениями посохом драконьих врат.
+Узы дракона. Нажмите G рядом со своим драконом или верхом. Прокачивайте дракона и призывайте его между измерениями посохом драконьих врат. «Переноска» открывает до 108 ячеек для вещей.
 """
 
 [[dependencies.drakebond]]

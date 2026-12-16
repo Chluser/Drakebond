@@ -15,8 +15,8 @@ final class Aura {
     private static final List<Aura> effects=new ArrayList<>();
     private static final Random random=new Random();
     private static final double TAU=Math.PI*2;
-    private static final ParticleOptions[] spark={FLAME,WITCH,END_ROD,SMALL_FLAME,SNOWFLAKE,HAPPY_VILLAGER};
-    private static final SoundEvent[] voices={FIRECHARGE_USE,ILLUSIONER_CAST_SPELL,ENDER_DRAGON_GROWL,BLAZE_SHOOT,GLASS_BREAK,BEACON_POWER_SELECT};
+    private static final ParticleOptions[] spark={FLAME,WITCH,END_ROD,SMALL_FLAME,SNOWFLAKE,HAPPY_VILLAGER,WAX_ON};
+    private static final SoundEvent[] voices={FIRECHARGE_USE,ILLUSIONER_CAST_SPELL,ENDER_DRAGON_GROWL,BLAZE_SHOOT,GLASS_BREAK,BEACON_POWER_SELECT,CHEST_OPEN};
     private final Sigils.Flash f;
     private final ClientLevel world;
     private final int i,m;
@@ -134,6 +134,7 @@ final class Aura {
             }
         }
         if(t==64){
+            if(i==CARGO)sound(CHEST_OPEN,.8f,1.14f);
             sound(TOTEM_USE,.45f,1.24f);sound(PLAYER_LEVELUP,.78f,1.25f);
             burst(middle,45,.41);flourish(anchor.add(0,h+.5,0));
             for(int j=0;j<34;j++)dot(END_ROD,anchor.add(.2*Math.cos(j),j*.16,.2*Math.sin(j)),0,.12,0);

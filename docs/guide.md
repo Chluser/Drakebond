@@ -1,4 +1,4 @@
-# Player guide • Drakebond 1.2.0
+# Player guide • Drakebond 1.3.0
 
 ## Find your dragon
 
@@ -15,6 +15,20 @@ Press **G** while mounted or near a tamed dragon that belongs to you. Your curre
 | Отменить / Сбросить | Undo unsaved changes / clear the draft. Apply to confirm a reset. |
 | Изучить / Потратить | Learn / confirm spending the listed materials. |
 | ЛКМ / ПКМ | Primary attack / secondary use. Left and right mouse by default. |
+
+## Pack Carrier
+
+Press **G → Abilities → Pack Carrier** and learn rank I. Reopen the menu and click the winged chest on the right, or use **Open storage** on the ability page. Each dragon carries its own items. Pack Carrier is passive, so both combat slots stay available.
+
+| Rank | Dragon level | Storage | Materials |
+| --- | --- | --- | --- |
+| I | 1 | 3 × 9 · 27 slots | 1 chest, 4 leather |
+| II | 10 | 6 × 9 · 54 slots | 1 chest, 4 iron ingots, 4 leather |
+| III | 25 | 9 × 12 · 108 slots | 2 chests, 4 gold ingots, 1 diamond |
+
+Only the owner can open storage, either nearby or mounted. Shift-click moves stacks between inventories. Select the arrow or press **G** to return to the skill menu. Finish editing any unsaved skills before opening storage.
+
+The same slots persist through upgrades, world reloads and Dragon Gate travel. The last upgrade changes the grid width, so some stacks appear on a different row. If the dragon dies, it drops its cargo. Empty each dragon’s storage before removing or downgrading the mod.
 
 ## Dragon Gate Staff
 
@@ -46,7 +60,7 @@ One rank costs one point. Each skill has ten ranks. **Claws** adds 1 adult attac
 | 25 | Onslaught • 40% extra damage against full-health monsters | Tailwind • 15% extra flight speed |
 | 40 | Storm Eye • critical hits deal double damage instead of 1.5× | Safe Haven • restore an extra 1.5 HP per second when ordered to sit out of combat |
 
-## Abilities
+## Combat abilities
 
 Pay the listed items once for each rank. Hover an ingredient to identify it. Use ordinary items without custom NBT in the main inventory or hotbar. Even creative mode checks ingredients. Backpacks and the offhand do not count. A skill reset does not refund materials or erase abilities.
 
@@ -61,11 +75,11 @@ At rank I a standing, unmounted dragon can use equipped abilities in combat. Ran
 | Магический шар • Arcane Orb | 10 / 20 / 36 | 16 s | Seeks a visible target within 32 blocks, 10 damage, Weakness I for 120 s and Poison I for 20 s |
 | Взрывной шар • Explosive Orb | 12 / 24 / 40 | 14 s | Travels up to 36 blocks. Up to 14 damage within 4 blocks on impact. Can break blocks. |
 
-Select a learned ability, then click a slot. Click the same slot again to unequip. Assigning an ability to the other occupied slot swaps the two. When mounted, an equipped rank II or III ability takes priority over its normal attack or use action, including during cooldown. Clear the matching slot to use the item normally. A rank I slot keeps normal item controls. The purple marker identifies a visible target for Arcane Orb. Walls block targeting and projectiles. Immunities, armor and other mods can affect results.
+Select a learned combat ability, then click a slot. Click the same slot again to unequip. Assigning an ability to the other occupied slot swaps the two. When mounted, an equipped rank II or III ability takes priority over its normal attack or use action, including during cooldown. Clear the matching slot to use the item normally. A rank I slot keeps normal item controls. The purple marker identifies a visible target for Arcane Orb. Walls block targeting and projectiles. Immunities, armor and other mods can affect results.
 
 ## Known limitations
 
 - English and Russian menus follow the game language. Text from other mods uses their own translations.
-- Tested in single-player with an integrated server. For multiplayer testing, use the same versions on the server and all participating clients. Version 1.2.0 uses network protocol 4. Upgrade clients and server together.
+- Tested in single-player with an integrated server. For multiplayer testing, use the same versions on the server and all participating clients. Version 1.3.0 uses network protocol 5. Upgrade clients and server together.
 - The blast can damage terrain and neutral animals. Always test your server's [protection settings](configuration.md) before enabling it around valuable builds.
-- Before completely uninstalling, reset and apply each dragon’s skills to remove the persistent max-health modifier. Close the game and back up your world before changing JARs.
+- Before completely uninstalling, empty your dragon’s storage, then reset and apply each dragon’s skills to remove the persistent max-health modifier. Close the game and back up your world before changing JARs.

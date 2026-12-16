@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 · Beta
+
+- Added Pack Carrier, a passive ability that leaves both combat slots available. Unlock 27, 54 and 108 slots at dragon levels 1, 10 and 25.
+- Click the winged chest beside the skill menu to open storage. The owner can move stacks with Shift-click, including while mounted.
+- Cargo stays with each dragon through upgrades, saves and Dragon Gate travel. If the dragon dies, the items drop.
+- Added a hand-drawn pixel icon and English and Russian labels. Existing ability ranks, combat slots and custom recipes carry over.
+
 ## 1.2.0 · Beta
 
 - Added the Dragon Gate Staff with a custom sprite, Overworld recipe, recipe book unlock, portal animation and sounds.

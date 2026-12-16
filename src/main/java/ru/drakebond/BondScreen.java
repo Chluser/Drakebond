@@ -45,9 +45,10 @@ public final class BondScreen extends Screen {
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override protected void init(){
-        scale=Math.min((width-6f)/W,(height-6f)/H);
+        int extra=cargoRank()>0?30:0;
+        scale=Math.min((width-6f)/(W+extra),(height-6f)/H);
         scale=scale>=2?2:scale>=1.55f?1.5f:Math.min(1,scale);
-        ox=Math.round((width-W*scale)/2);oy=Math.round((height-H*scale)/2);
+        ox=Math.round(Math.min((width-W*scale)/2,width-(W+extra+2)*scale));oy=Math.round((height-H*scale)/2);
         areas.clear();
     }
     private void info(String s){notice=s;banner=65;}
@@ -108,7 +109,7 @@ public final class BondScreen extends Screen {
         if(modal())return true;
         if(key==GLFW.GLFW_KEY_TAB){changeTab((tab+(hasShiftDown()?4:1))%5);return true;}
         if(tab==4){
-            if(key==GLFW.GLFW_KEY_DOWN||key==GLFW.GLFW_KEY_UP)art=(art+(key==GLFW.GLFW_KEY_UP?5:1))%6;
+            if(key==GLFW.GLFW_KEY_DOWN||key==GLFW.GLFW_KEY_UP)art=(art+(key==GLFW.GLFW_KEY_UP?Art.N-1:1))%Art.N;
             return true;
         }
         if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){save();return true;}
@@ -389,14 +390,17 @@ public final class BondScreen extends Screen {
             requestTime=0;
             if(pendingBuy>=0 && b.pages()[art].rank()>pendingBuy && b.notice().equals("drakebond.status.learned")){
                 minecraft.setScreen(null);
-                Client.message(tr("drakebond.hint.equip",tr(Art.TITLE[art]),Art.ROMAN[b.pages()[art].rank()],Client.KEY.getTranslatedKeyMessage().getString()));
+                if(art==Art.CARGO)Client.message(tr("drakebond.cargo.learned",Rules.cargoSize(b.pages()[art].rank()),Client.KEY.getTranslatedKeyMessage().getString()));
+                else Client.message(tr("drakebond.hint.equip",tr(Art.TITLE[art]),Art.ROMAN[b.pages()[art].rank()],Client.KEY.getTranslatedKeyMessage().getString()));
                 return;
             }
             pendingBuy=-1;
             info(tr(b.notice()));
         }
         if(book!=null && book.revision()!=b.revision())paying=false;
+        int previous=cargoRank();
         book=b;bookAt=ticks;
+        if(cargoRank()!=previous)init();
     }
     private void act(int op,int param){
         if(book==null||requestTime>0)return;
@@ -404,44 +408,80 @@ public final class BondScreen extends Screen {
         paying=false;banner=0;areas.clear();
         Net.CH.sendToServer(new Sigils.Action(v.id(),op,art,param,book.revision()));
     }
+    private int cargoRank(){return book==null?0:book.pages()[Art.CARGO].rank();}
+    private boolean cargoAvailable(){return cargoRank()>0 && waiting==0 && requestTime==0 && !dirty();}
+    private void openCargo(){
+        if(!cargoAvailable())return;
+        Net.CH.sendToServer(new Sigils.Action(v.id(),Sigils.OPEN_CARGO,Art.CARGO,0,book.revision()));
+    }
+    private void chestTab(){
+        int rank=cargoRank();
+        if(rank==0 || modal())return;
+        int x=W+2,y=88;
+        boolean hot=area(x,y,27,32,cargoAvailable(),this::openCargo);
+        panel(x,y,27,32,hot?TEAL:0xff96794c,hot?0xff304862:DARK);
+        fill(x+1,y+1,25,1,hot?TEAL:GOLD);
+        Rider.icon(g,Art.CARGO,x+4,y+4,20);
+        for(int j=0;j<3;j++)fill(x+5+j*6,y+25,5,2,j<rank?GOLD:LINE);
+        if(hover(x,y,27,32))hint(dirty()?tr("drakebond.ability.save_first"):
+            tr("drakebond.cargo.hint",dragon,Rules.cargoSize(rank)),GOLD);
+    }
+    private String cargoHelp(int j){
+        int n=j+1;
+        return tr("drakebond.cargo.rank",Art.ROMAN[n],Rules.cargoRows(n),Rules.cargoColumns(n),Rules.cargoSize(n));
+    }
+    private void cargoPanel(int rank){
+        if(rank==0){
+            panel(171,193,253,26,LINE,PANEL);
+            Rider.icon(g,Art.CARGO,176,196,20);
+            head(tr("drakebond.cargo.first"),199,202,218,GREY,1);
+        }else{
+            panel(171,193,253,26,0xff427a78,0xff182f3c);
+            Rider.icon(g,Art.CARGO,175,196,20);
+            head(tr("drakebond.cargo.slots",Rules.cargoSize(rank)),198,202,105,TEAL,1);
+            button(tr("drakebond.cargo.open"),306,196,114,20,1,cargoAvailable(),this::openCargo);
+        }
+    }
     private void magicList(){
         if(book==null){center(tr("drakebond.ability.loading"),216,157,GREY);return;}
-        for(int i=0;i<6;i++){
-            int y=87+25*i;
+        for(int i=0;i<Art.N;i++){
+            int y=87+21*i+i/2;
             int id=i;
             var page=book.pages()[i];
             int rank=page.rank();boolean chosen=i==art;
-            boolean hot=area(8,y,158,23,true,()->{art=id;banner=0;});
+            boolean hot=area(8,y,158,20,true,()->{art=id;banner=0;});
             boolean available=v.level()>=page.level() && rank<3;
             boolean equipped=book.primary()==i||book.secondary()==i;
-            panel(8,y,158,23,chosen?GOLD:hot?0xff7396b7:equipped?0xff468a88:LINE,
+            panel(8,y,158,20,chosen?GOLD:hot?0xff7396b7:equipped?0xff468a88:LINE,
                 chosen?0xff2a3545:hot?0xff21334b:PANEL);
-            Rider.icon(g,i,12,y+2,19);
-            head(tr(Art.TITLE[i]),35,y+4,113,chosen?GOLD:rank>0||available?WHITE:GREY,1);
-            for(int j=0;j<3;j++)fill(35+j*10,y+15,8,3,j<rank?Art.TINT[i]:0xff45576e);
-            if(rank>0)text(Art.ROMAN[rank],70,y+12,Art.TINT[i]);
-            if(equipped)right(book.primary()==i?tr("drakebond.key.primary"):tr("drakebond.key.secondary"),160,y+12,TEAL);
-            else if(rank==0)right(tr("drakebond.level")+page.level(),160,y+12,available && page.enough()?TEAL:DIM);
-            else if(available)right(tr("drakebond.rank")+Art.ROMAN[rank+1],160,y+12,GREY);
+            Rider.icon(g,i,12,y+1,18);
+            head(tr(Art.TITLE[i]),35,y+2,123,chosen?GOLD:rank>0||available?WHITE:GREY,1);
+            for(int j=0;j<3;j++)fill(35+j*10,y+13,8,3,j<rank?Art.TINT[i]:0xff45576e);
+            if(rank>0)text(Art.ROMAN[rank],70,y+10,Art.TINT[i]);
+            if(equipped)right(book.primary()==i?tr("drakebond.key.primary"):tr("drakebond.key.secondary"),160,y+10,TEAL);
+            else if(rank==0)right(tr("drakebond.level")+page.level(),160,y+10,available && page.enough()?TEAL:DIM);
+            else if(available)right(tr("drakebond.rank")+Art.ROMAN[rank+1],160,y+10,GREY);
         }
         var a=book.pages()[art];int rank=a.rank(),stage=Math.max(1,rank);
+        boolean cargo=art==Art.CARGO;
         int color=Art.TINT[art];
         panel(171,87,253,103,LINE,PANEL);
         fill(172,88,251,20,0xff21314a);
         head(tr(Art.FULL[art]),179,94,153,color,1);
         int remaining=Math.max(0,a.cd()-(ticks-bookAt));
-        right((remaining>0?tr("drakebond.time.remaining")+((remaining+19)/20):tr("drakebond.time.cd")+a.seconds())+tr("drakebond.unit.short"),415,94,remaining>0?GOLD:GREY);
+        if(cargo)right(tr("drakebond.cargo.passive"),415,94,TEAL);
+        else right((remaining>0?tr("drakebond.time.remaining")+((remaining+19)/20):tr("drakebond.time.cd")+a.seconds())+tr("drakebond.unit.short"),415,94,remaining>0?GOLD:GREY);
         para(Art.desc(art,stage,book.blocks()),179,112,237,3,WHITE);
         for(int j=0;j<3;j++){
             int bx=178+j*80;
             boolean hover=hover(bx,144,76,13);
             int c=j<rank?color:j==rank?GOLD:DIM;
             fill(bx,144,76,13,hover?0xff344762:0xff101b2c);
-            center(tr(STAGES[j]),bx+38,147,c);
+            center(cargo?Art.ROMAN[j+1]+"   "+Rules.cargoRows(j+1)+" × "+Rules.cargoColumns(j+1):tr(STAGES[j]),bx+38,147,c);
             if(hover){
-                String msg=tr(HELP[j]);
-                if(j==2)msg+=" "+Art.desc(art,3,book.blocks());
-                if(j==0&&!book.auto())msg=tr("drakebond.auto.disabled");
+                String msg=cargo?cargoHelp(j):tr(HELP[j]);
+                if(!cargo&&j==2)msg+=" "+Art.desc(art,3,book.blocks());
+                if(!cargo&&j==0&&!book.auto())msg=tr("drakebond.auto.disabled");
                 hint(msg,WHITE);
             }
         }
@@ -458,13 +498,14 @@ public final class BondScreen extends Screen {
                 v.combat()>0?tr("drakebond.ability.fight"):dirty()?tr("drakebond.ability.draft"):!a.enough()?tr("drakebond.ability.missing"):rank==0?tr("drakebond.ability.learn"):tr("drakebond.rank")+Art.ROMAN[rank+1];
             boolean can=eligible(a);
             button(label,325,162,91,22,1,can,()->{paying=true;areas.clear();});
-            if(hover(325,162,91,22))hint(tr("drakebond.rank")+Art.ROMAN[rank+1]+tr("drakebond.ability.needs")+a.level()+". "+tr(HELP[rank]),GOLD);
+            if(hover(325,162,91,22))hint(tr("drakebond.rank")+Art.ROMAN[rank+1]+tr("drakebond.ability.needs")+a.level()+". "+(cargo?cargoHelp(rank):tr(HELP[rank])),GOLD);
         }else{
             center(tr("drakebond.ability.max"),297,169,TEAL);
         }
-        abilitySlot(0,171);abilitySlot(1,299);
+        if(cargo)cargoPanel(rank);
+        else{abilitySlot(0,171);abilitySlot(1,299);}
         String note=book.broken()?tr("drakebond.ability.config"):requestTime>0?tr("drakebond.msg.wait"):banner>0?notice:dirty()?tr("drakebond.ability.save_first"):
-            v.combat()>0?tr("drakebond.ability.lock")+v.combat()+tr("drakebond.unit.short"):rank==0?tr("drakebond.ability.first"):tr("drakebond.ability.assign");
+            v.combat()>0?tr("drakebond.ability.lock")+v.combat()+tr("drakebond.unit.short"):cargo?tr("drakebond.cargo.free"):rank==0?tr("drakebond.ability.first"):tr("drakebond.ability.assign");
         head(note,173,226,194,banner>0?TEAL:GREY,1);
         button(tr("drakebond.button.help"),370,222,54,15,0,true,()->{help=true;areas.clear();});
     }
@@ -493,9 +534,9 @@ public final class BondScreen extends Screen {
         g.pose().pushPose();g.pose().translate(0,0,350);
         if(help){
             panel(42,17,348,206,0xffc59a5e,DARK);
-            center(tr("drakebond.help.title"),216,30,GOLD);
-            for(int j=0;j<3;j++)para(tr(HELP[j]),56,48+38*j,320,3,j==1?TEAL:WHITE);
-            para(tr("drakebond.help.cost"),56,164,320,3,GREY);
+            center(tr(art==Art.CARGO?"drakebond.ability.cargo":"drakebond.help.title"),216,30,GOLD);
+            for(int j=0;j<3;j++)para(art==Art.CARGO?cargoHelp(j):tr(HELP[j]),56,48+38*j,320,3,j==1?TEAL:WHITE);
+            para(tr(art==Art.CARGO?"drakebond.cargo.help":"drakebond.help.cost"),56,164,320,3,GREY);
             button(tr("drakebond.button.got"),156,198,120,18,1,true,()->{help=false;areas.clear();});
         }else{
             var a=book.pages()[art];
@@ -503,7 +544,7 @@ public final class BondScreen extends Screen {
             int y=31;
             panel(60,y,312,177,0xffc59a5e,DARK);
             center(tr(Art.FULL[art])+"  ·  "+Art.ROMAN[a.rank()+1],216,y+12,Art.TINT[art]);
-            String benefit=a.rank()==2?Art.desc(art,3,book.blocks()):tr(HELP[a.rank()]);
+            String benefit=art==Art.CARGO?cargoHelp(a.rank()):a.rank()==2?Art.desc(art,3,book.blocks()):tr(HELP[a.rank()]);
             para(benefit,73,y+31,286,3,WHITE);
             int j=0;
             for(var c:a.recipe()){
@@ -542,6 +583,7 @@ public final class BondScreen extends Screen {
             if(tab<2){for(int i=0;i<6;i++)card(i);details();}else if(tab==2)journal();else presets();
             footer();
         }
+        chestTab();
         if(confirm)dialog();else if(paying||help)magicDialog();else drawHint();
         g.pose().popPose();g=null;
     }

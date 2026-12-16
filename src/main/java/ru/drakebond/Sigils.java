@@ -13,7 +13,7 @@ import static ru.drakebond.Art.*;
 import static ru.drakebond.Net.CH;
 
 final class Sigils {
-    static final int BUY=1,EQUIP=2,CAST=3;
+    static final int BUY=1,EQUIP=2,CAST=3,OPEN_CARGO=4;
     static final String[] CD={"BlastUntil","ArcaneUntil","RoarUntil","FlameUntil","FrostUntil","GraceUntil"};
     static final int RITUAL=100;
     static CompoundTag get(TameableDragon d){
@@ -23,13 +23,10 @@ final class Sigils {
     }
     static int[] ranks(CompoundTag a){
         int[] r=a.getIntArray("Levels");
-        if(r.length!=N)return new int[N];
-        r=r.clone();
-        for(int i=0;i<N;i++)if(r[i]<0||r[i]>3)r[i]=0;
-        return r;
+        return Rules.abilityRanks(r);
     }
     static int slot(CompoundTag a,int s){
-        int i=a.getInt(s==0?"Primary":"Secondary")-1;return i>=0&&i<N?i:-1;
+        int i=a.getInt(s==0?"Primary":"Secondary")-1;return i>=0&&i<CARGO?i:-1;
     }
     static void slot(CompoundTag a,int s,int i){a.putInt(s==0?"Primary":"Secondary",i+1);}
     static int left(CompoundTag a,String key,long t){
@@ -124,18 +121,22 @@ final class Sigils {
             var list=r[i]==3?List.<Cost>of():next.cost();
             Payment pay=new Payment(p,list); Ingredient[] recipe=new Ingredient[list.size()];
             for(int j=0;j<list.size();j++)recipe[j]=new Ingredient(pay.samples[j],list.get(j).key(),list.get(j).count(),pay.have[j]);
-            pages[i]=new Page(r[i],next.level(),spec.seconds(),left(a,CD[i],t),recipe);
+            pages[i]=new Page(r[i],next.level(),spec.seconds(),i==CARGO?0:left(a,CD[i],t),recipe);
         }
         CH.send(PacketDistributor.PLAYER.with(()->p),new Book(id,a.getInt("Revision"),slot(a,0),slot(a,1),pages,
             left(a,"RitualUntil",t),config.breakBlocks,config.autoBreakBlocks,config.autoCast,broken,notice));
     }
     private static final Map<ServerPlayer,Long> cooldown=new WeakHashMap<>();
     static void act(ServerPlayer p,Action msg){
-        if(!p.isAlive()||p.isSpectator()||p.isRemoved()||msg.op<1||msg.op>CAST)return;
+        if(!p.isAlive()||p.isSpectator()||p.isRemoved()||msg.op<1||msg.op>OPEN_CARGO || p.containerMenu!=p.inventoryMenu)return;
         long now=p.serverLevel().getGameTime();
         if(Objects.equals(cooldown.put(p,now),now))return;
         if(!(p.serverLevel().getEntity(msg.id) instanceof TameableDragon d)||!Drakebond.pet(d)||!d.isTamedFor(p)
           ||(p.getVehicle()!=d&&p.distanceToSqr(d)>144))return;
+        if(msg.op==OPEN_CARGO){
+            CargoMenu.open(p,d);
+            return;
+        }
         if(msg.op==CAST){
             if(msg.index>1||d.getControllingPassenger()!=p)return;
             SpellEngine.manual(p,d,msg.index);
@@ -152,7 +153,7 @@ final class Sigils {
         if(Drakebond.combat(d,Drakebond.data(d))>0)return "drakebond.status.wait";
         if(msg.op==EQUIP){
             int slot=msg.value;
-            if(r[i]==0||slot<0||slot>1)return "drakebond.status.learn";
+            if(i==CARGO||r[i]==0||slot<0||slot>1)return "drakebond.status.learn";
             int prev=slot(a,slot);
             if(slot(a,1-slot)==i)slot(a,1-slot,prev);
             slot(a,slot,prev==i?-1:i);

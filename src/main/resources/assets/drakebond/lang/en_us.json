@@ -233,5 +233,17 @@
   "drakebond.gate.space": "No clear path for a gate. Try an open area.",
   "drakebond.gate.cancel": "Summoning interrupted. Keep the staff in hand and stay close.",
   "drakebond.gate.occupied": "Your dragon is leashed, mounted or unable to travel.",
-  "drakebond.gate.blocked": "The gate could not open. Your dragon stayed behind."
+  "drakebond.gate.blocked": "The gate could not open. Your dragon stayed behind.",
+  "drakebond.ability.cargo": "Pack Carrier",
+  "drakebond.effect.cargo": "Your dragon carries your items. Click the chest on the right to open its storage. Items drop if the dragon dies.",
+  "drakebond.cargo.rank": "Rank %s. A %s × %s grid holds %s stacks. Items stay with your dragon through upgrades and dimensional travel.",
+  "drakebond.cargo.help": "Only the owner can access storage while nearby or mounted. If the dragon dies, it drops its cargo.",
+  "drakebond.cargo.learned": "Pack Carrier · %s slots. Press %s and select the chest.",
+  "drakebond.cargo.hint": "Storage · %s · %s slots",
+  "drakebond.cargo.open": "Open storage",
+  "drakebond.cargo.first": "Learn rank I to unlock the chest",
+  "drakebond.cargo.slots": "%s slots",
+  "drakebond.cargo.free": "Both combat slots stay free",
+  "drakebond.cargo.passive": "Passive",
+  "drakebond.cargo.back": "Back to dragon skills"
 }

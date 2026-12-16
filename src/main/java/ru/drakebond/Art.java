@@ -17,11 +17,11 @@ import com.google.gson.*;
 import com.mojang.logging.LogUtils;
 
 final class Art {
-    static final int BLAST=0,ARC=1,ROAR=2,FIRE=3,FROST=4,GRACE=5,N=6;
-    static final String[] KEYS={"blast","arcane","roar","flame","frost","grace"};
-    static final String[] TITLE={"drakebond.ability.blast","drakebond.ability.arcane","drakebond.ability.roar","drakebond.ability.flame","drakebond.ability.frost","drakebond.ability.grace"};
-    static final String[] FULL={"drakebond.ability_full.blast","drakebond.ability_full.arcane","drakebond.ability_full.roar","drakebond.ability_full.flame","drakebond.ability_full.frost","drakebond.ability_full.grace"};
-    static final int[] TINT={0xffffaa59,0xffd69bff,0xffffdc87,0xffff7863,0xff7ddfff,0xff86f9be};
+    static final int BLAST=0,ARC=1,ROAR=2,FIRE=3,FROST=4,GRACE=5,CARGO=6,N=7;
+    static final String[] KEYS={"blast","arcane","roar","flame","frost","grace","cargo"};
+    static final String[] TITLE={"drakebond.ability.blast","drakebond.ability.arcane","drakebond.ability.roar","drakebond.ability.flame","drakebond.ability.frost","drakebond.ability.grace","drakebond.ability.cargo"};
+    static final String[] FULL={"drakebond.ability_full.blast","drakebond.ability_full.arcane","drakebond.ability_full.roar","drakebond.ability_full.flame","drakebond.ability_full.frost","drakebond.ability_full.grace","drakebond.ability.cargo"};
+    static final int[] TINT={0xffffaa59,0xffd69bff,0xffffdc87,0xffff7863,0xff7ddfff,0xff86f9be,0xffffbf72};
     static final String[] ROMAN={"—","I","II","III"};
     static int multiplier(int rank){return rank>=3?2:1;}
     static int range(int id,int rank){return (id==BLAST?36:id==ARC?32:10)*multiplier(rank);}
@@ -37,6 +37,7 @@ final class Art {
             case ARC -> tr("drakebond.effect.arcane", n,d,ROMAN[m],120*m,20*m);
             case ROAR -> tr("drakebond.effect.roar", n,m==1?"IV":"VIII",ROMAN[m],20*m);
             case FIRE -> tr("drakebond.effect.flame", n,d,5*m);
+            case CARGO -> tr("drakebond.effect.cargo");
             case FROST -> tr("drakebond.effect.frost", n,d,m==1?"III":"VI",8*m,4*m);
             default -> tr("drakebond.effect.grace", n,m==1?"II":"IV",10*m);
         };
@@ -86,10 +87,17 @@ final class Art {
     }
     private static void parse(String s){
         Config c=new Gson().fromJson(s,Config.class);
+        // An existing 1.2 pack may customize all six combat skills. Inherit just the new entry.
+        if(!c.skills.containsKey(KEYS[CARGO])){
+            try(var in=Art.class.getResourceAsStream("/abilities.json")){
+                Config defaults=new Gson().fromJson(new InputStreamReader(Objects.requireNonNull(in),StandardCharsets.UTF_8),Config.class);
+                c.skills.put(KEYS[CARGO],defaults.skills.get(KEYS[CARGO]));
+            }catch(IOException ex){throw new UncheckedIOException(ex);}
+        }
         Spec[] defs=new Spec[N];
         for(int i=0;i<N;i++){
             Entry a=Objects.requireNonNull(c.skills.get(KEYS[i]),KEYS[i]);
-            if(a.cooldown<1||a.cooldown>600||a.levels.length!=3||a.recipes.size()!=3)throw new IllegalArgumentException(KEYS[i]);
+            if((i!=CARGO&&(a.cooldown<1||a.cooldown>600))||a.levels.length!=3||a.recipes.size()!=3)throw new IllegalArgumentException(KEYS[i]);
             List<Tier> levels=new ArrayList<>();
             for(int j=0;j<3;j++){
                 if(a.levels[j]<1||a.levels[j]>50||j>0&&a.levels[j]<a.levels[j-1])throw new IllegalArgumentException("Invalid level "+KEYS[i]);
@@ -104,7 +112,7 @@ final class Art {
                 list.sort(Comparator.comparing(Cost::tag));
                 levels.add(new Tier(a.levels[j],List.copyOf(list)));
             }
-            defs[i]=new Spec(a.cooldown,List.copyOf(levels));
+            defs[i]=new Spec(i==CARGO?0:a.cooldown,List.copyOf(levels));
         }
         config=c;specs=defs;
     }

@@ -14,6 +14,8 @@ For a building server, set both block switches to `false` before entering the wo
 
 Each of `blast`, `arcane`, `roar`, `flame`, `frost` and `grace` has three level gates in nondecreasing order from 1 to 50. Cooldowns accept 1 to 600 seconds. Each of the three recipe objects takes one to three entries of 1 to 64 items. Standard item IDs and item tags are supported.
 
+Pack Carrier uses `skills.cargo.levels` and `skills.cargo.recipes` with the same rules. This passive ability has no cooldown. Its three storage sizes are fixed. A file from an earlier release inherits the bundled Pack Carrier entry if it is missing. To change it, copy just the `cargo` entry from the defaults into `skills`.
+
 For example, replace the **second** recipe object under `skills.roar.recipes` with this object to allow compatible modded iron ingots.
 
 ~~~json
