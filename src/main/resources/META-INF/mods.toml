@@ -5,16 +5,16 @@ issueTrackerURL="https://github.com/Chluser/Drakebond/issues"
 
 [[mods]]
 modId="drakebond"
-version="1.1.1"
+version="1.2.0"
 displayName="Drakebond"
-displayTest="IGNORE_SERVER_VERSION"
+displayTest="MATCH_VERSION"
 authors="Clauzer"
 logoFile="drakebond.png"
 credits="Dragon Mounts: Legacy by Kay9Unit and contributors"
 description="""
-Train a tamed dragon through flight and combat. Press G to choose skills, talents and two active abilities. English and Russian menus follow your game language.
+Train a tamed dragon through flight and combat. Press G to choose skills, talents and two active abilities. Call your companion across dimensions with the Dragon Gate Staff. English and Russian menus follow your game language.
 
-Узы дракона. Нажмите G рядом со своим драконом или верхом. Развивайте питомца в полёте и бою, выбирайте таланты и назначайте способности.
+Узы дракона. Нажмите G рядом со своим драконом или верхом. Прокачивайте дракона и призывайте его между измерениями посохом драконьих врат.
 """
 
 [[dependencies.drakebond]]
@@ -37,4 +37,3 @@ mandatory=true
 versionRange="[1.2.3-beta]"
 ordering="AFTER"
 side="BOTH"
-

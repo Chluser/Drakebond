@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.1.1 · First public beta candidate
+## 1.2.0 · Beta
+
+- Added the Dragon Gate Staff with a custom sprite, Overworld recipe, recipe book unlock, portal animation and sounds.
+- Bind a tamed dragon, change dimensions and open a gate 20 blocks away. The staff can locate an unloaded dragon and refuses same-dimension recalls.
+- Halved flight XP to 3 per 200 horizontal blocks. Existing levels, XP, distance and partial progress carry over.
+- Added English and Russian staff text. Install the same build on both sides when testing multiplayer.
+
+## 1.1.1 · Private beta
 
 - Added English alongside Russian for skill descriptions, abilities, the mounted HUD and status messages. The menu follows the Minecraft language setting.
 - Enabled rank II and III mounted abilities while holding items. An assigned cast takes priority over the matching item action. Clear the slot to restore normal controls.

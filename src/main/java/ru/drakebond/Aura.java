@@ -33,6 +33,7 @@ final class Aura {
     static void accept(Sigils.Flash f){
         var level=Minecraft.getInstance().level;
         if(level==null||f.spell()<0||f.spell()>=N)return;
+        if(f.type()==4||f.type()==5){Rift.event(level,f);return;}
         var a=new Aura(level,f);
         if(f.type()==2){a.trail();return;}
         if(f.type()==3){
@@ -42,12 +43,13 @@ final class Aura {
         if(effects.size()<40)effects.add(a);
     }
     static void tick(ClientLevel w){
+        Rift.tick(w);
         for(int j=effects.size()-1;j>=0;j--){
             var a=effects.get(j);
             if(a.world!=w||!a.step())effects.remove(j);
         }
     }
-    static void clear(){effects.clear();}
+    static void clear(){effects.clear();Rift.clear();}
     private void sound(SoundEvent se,float volume,float pitch){
         world.playLocalSound(anchor.x,anchor.y,anchor.z,se,SoundSource.NEUTRAL,volume,pitch,false);
     }

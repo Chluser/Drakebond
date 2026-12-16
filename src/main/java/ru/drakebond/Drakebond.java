@@ -31,8 +31,10 @@ public final class Drakebond {
     static {
         for(int i=0;i<IDS.length;i++)IDS[i]=UUID.nameUUIDFromBytes((ID+":rank:"+i).getBytes(StandardCharsets.UTF_8));
     }
-    public Drakebond() {
+    public Drakebond(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext context) {
+        GateStaff.register(context.getModEventBus());
         Net.init();
+        MinecraftForge.EVENT_BUS.register(new Gates());
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new SpellEngine());
     }
@@ -155,6 +157,7 @@ public final class Drakebond {
         if(!(e.getEntity() instanceof TameableDragon d)||d.tickCount%10!=0||!pet(d))return;
         CompoundTag t=data(d);
         if(d.tickCount%20==0){
+            Gates.track(d);
             if(d.getHealth()<d.getMaxHealth() && combat(d,t)==0) {
                 int[] r=ranks(t);
                 float rate=.2f*r[4]+(r[8]==2&&d.isOrderedToSit()?1.5f:0);
@@ -174,6 +177,10 @@ public final class Drakebond {
         if(!Double.isFinite(before)||before<0)before=0;
         double after=before+blocks;
         t.putDouble("Flight",after);
-        if((long)(after/100)>(long)(before/100))grant(d,t,3);
+        double progress=t.contains("FlightProgress") ? t.getDouble("FlightProgress") : Rules.previousFlightProgress(before);
+        if(!Double.isFinite(progress)||progress<0||progress>=Rules.FLIGHT_INTERVAL)progress=0;
+        double total=progress+blocks;
+        t.putDouble("FlightProgress",total%Rules.FLIGHT_INTERVAL);
+        grant(d,t,Rules.flightReward(total));
     }
 }

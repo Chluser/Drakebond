@@ -30,6 +30,10 @@ class Balance{
         expect(Rules.valid(max,50));expect(Rules.critical(max)==30);
         expect(Math.abs(Rules.air(max)-.45)<.00001);
         expect(Rules.reward(20)==12 && Rules.reward(10000)==100);
+        for(int i=0;i<1000;i++)expect(Rules.flightReward(i)==3*(i/200));
+        expect(Rules.previousFlightProgress(350)==100);
+        expect(Rules.previousFlightProgress(200)==0);
+        expect(Rules.flightReward(199.99)==0 && Rules.flightReward(200)==3);
         System.out.println("PASS "+checks);
     }
 }

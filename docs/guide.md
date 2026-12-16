@@ -1,4 +1,4 @@
-# Player guide • Drakebond 1.1.1
+# Player guide • Drakebond 1.2.0
 
 ## Find your dragon
 
@@ -16,9 +16,27 @@ Press **G** while mounted or near a tamed dragon that belongs to you. Your curre
 | Изучить / Потратить | Learn / confirm spending the listed materials. |
 | ЛКМ / ПКМ | Primary attack / secondary use. Left and right mouse by default. |
 
+## Dragon Gate Staff
+
+Craft a reusable staff with two gold ingots, one ender pearl, one amethyst shard and a stick. You can find every ingredient in the Overworld.
+
+| | | |
+| --- | --- | --- |
+| Gold ingot | Ender pearl | Gold ingot |
+| | Amethyst shard | |
+| | Stick | |
+
+**Before leaving home**, right-click your tamed dragon with the staff to bind it. Repeat on another dragon to switch the link. If you have exactly one known dragon, an unbound staff can find it automatically. After upgrading an old world, visit the dragon once or bind it directly so the world can record its location.
+
+**After changing dimensions**, dismount, find open ground and right-click the air. Keep the staff in hand for about two seconds while the gate opens 20 blocks away. Your dragon leaves the old dimension, appears at the gate and approaches you. Hatchlings that cannot fly need safe ground. Switching items, walking away or leaving the dimension interrupts the ritual.
+
+The staff does not teleport a dragon across the same dimension. Cross into another dimension to call again. A passenger, leash, unavailable dimension, obstructed path or server travel veto may prevent a transfer. The world remembers the dragon’s UUID and last chunk. A temporary ticket loads that chunk if needed. The staff never creates a replacement from a stored copy.
+
+**Flight XP** is now 3 per 200 horizontal blocks. Existing XP and recorded distance are preserved. Your fraction of the next award carries over from 1.1.1. Combat XP is unchanged.
+
 ## Levels and skills
 
-Existing dragons start at level 1 with one point. Old kills and trips do not count retroactively. A personal monster kill awards 8 XP plus one fifth of the monster’s maximum health rounded down, capped at 100. When the owner defeats a monster, the mount or nearest eligible standing dragon within 16 blocks receives half. Flying 100 horizontal blocks with the owner adds 3 XP. The first level-up costs 30 XP and each subsequent one costs 5 more. The cap is 7,350 XP at level 50.
+Existing dragons start at level 1 with one point. Old kills and trips do not count retroactively. A personal monster kill awards 8 XP plus one fifth of the monster’s maximum health rounded down, capped at 100. When the owner defeats a monster, the mount or nearest eligible standing dragon within 16 blocks receives half. Flying 200 horizontal blocks with the owner adds 3 XP. The first level-up costs 30 XP and each subsequent one costs 5 more. The cap is 7,350 XP at level 50.
 
 One rank costs one point. Each skill has ten ranks. **Claws** adds 1 adult attack damage, **Scales** adds 1 armor, **Heart** adds 5 adult HP, **Wings** adds 3% flight speed, **Healing** restores 0.2 HP per second after ten seconds out of combat, and **Instinct** adds three percentage points to critical hit chance against monsters. Growing dragons receive scaled health and attack bonuses. Changing maximum health preserves the current health fraction.
 
@@ -48,6 +66,6 @@ Select a learned ability, then click a slot. Click the same slot again to unequi
 ## Known limitations
 
 - English and Russian menus follow the game language. Text from other mods uses their own translations.
-- Tested in single-player with an integrated server. For multiplayer testing, use the same versions on the server and all participating clients. Version 1.1.1 uses network protocol 3. Upgrade clients and server together.
+- Tested in single-player with an integrated server. For multiplayer testing, use the same versions on the server and all participating clients. Version 1.2.0 uses network protocol 4. Upgrade clients and server together.
 - The blast can damage terrain and neutral animals. Always test your server's [protection settings](configuration.md) before enabling it around valuable builds.
 - Before completely uninstalling, reset and apply each dragon’s skills to remove the persistent max-health modifier. Close the game and back up your world before changing JARs.

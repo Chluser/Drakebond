@@ -6,6 +6,10 @@ public final class Rules {
     public static final int[] GATES = {10, 25, 40};
     public static final int MAX_XP = threshold(CAP);
     private Rules() {}
+    public static final int FLIGHT_INTERVAL=200;
+    // Preserve the fraction of the next award already earned under the old 100 m rate.
+    public static double previousFlightProgress(double distance){ return (distance%100)*2; }
+    public static int flightReward(double travelled){ return 3*(int)(travelled/FLIGHT_INTERVAL); }
     // Iterate weighted rotations, dropping any stat as soon as its ten ranks are filled.
     private static final int[][] ORDERS = {
         {0,2,5,0,1,5,4,0,3,5},

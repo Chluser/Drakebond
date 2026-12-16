@@ -12,7 +12,7 @@
 | Forge | 47.4.20 tested |
 | [Dragon Mounts: Legacy](https://www.curseforge.com/minecraft/mc-mods/dragon-mounts-legacy/files/5335579) | 1.2.3-beta required |
 | Java | 17 |
-| Drakebond | 1.1.1 · beta |
+| Drakebond | 1.2.0 · beta |
 
 The interface follows your Minecraft language. **English and Russian** are included. Better MC is optional.
 
@@ -26,6 +26,14 @@ The interface follows your Minecraft language. **English and Russian** are inclu
 > **Terrain damage is enabled by default.** Explosive Orb can destroy blocks during autonomous combat as well as manual use. Set `autoBreakBlocks` or `breakBlocks` to `false` in `config/drakebond/abilities.json` before training near builds.
 
 ![The ability screen with two assigned abilities](docs/images/01-abilities.png)
+
+## Bring your dragon across dimensions
+
+Right-click your dragon with the **Dragon Gate Staff** before leaving. In another dimension, right-click the air and hold the staff as the portal opens 20 blocks away. Your dragon crosses over and flies to you. A dragon already in your dimension stays where it is.
+
+[Recipe and summoning rules](docs/guide.md#dragon-gate-staff) · Flight progression now awards **3 XP per 200 horizontal blocks**.
+
+![Aster emerges through the Dragon Gate](docs/images/dragon-gate.png)
 
 ## Train each dragon differently
 
